@@ -20,9 +20,9 @@ struct MealAnalysisView: View {
     @State private var showCamera = false
     #endif
 
-    private let bg = Color(red: 0.07, green: 0.09, blue: 0.12)
-    private let surface = Color(red: 0.12, green: 0.15, blue: 0.19)
-    private let amber = Color(red: 0.95, green: 0.65, blue: 0.30)
+    private let bg = Theme.bg
+    private let surface = Theme.surface
+    private let amber = Theme.accent
 
     var body: some View {
         NavigationStack {
@@ -45,7 +45,7 @@ struct MealAnalysisView: View {
                 }
                 .padding()
             }
-            .background(bg.ignoresSafeArea())
+            .background(AppBackground())
             .navigationTitle("Analyser un repas")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)

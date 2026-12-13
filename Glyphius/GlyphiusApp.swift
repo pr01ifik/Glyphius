@@ -10,6 +10,7 @@ struct GlyphiusApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
+                .tint(Theme.accent)
                 .environmentObject(auth)
                 .preferredColorScheme(.dark)
         }
@@ -66,18 +67,14 @@ struct MainTabView: View {
 
 /// Écran de chargement pendant la reconnexion automatique.
 struct SplashView: View {
-    private let bg = Color(red: 0.07, green: 0.09, blue: 0.12)
-    private let amber = Color(red: 0.95, green: 0.65, blue: 0.30)
-
     var body: some View {
         ZStack {
-            bg.ignoresSafeArea()
-            VStack(spacing: 20) {
+            AppBackground()
+            VStack(spacing: 22) {
                 SerpentMark()
-                    .stroke(amber, lineWidth: 2.5)
-                    .frame(width: 56, height: 56)
-                ProgressView()
-                    .tint(amber)
+                    .stroke(Theme.accentGradient, style: StrokeStyle(lineWidth: 3, lineCap: .round))
+                    .frame(width: 60, height: 60)
+                ProgressView().tint(Theme.accent)
             }
         }
     }

@@ -9,7 +9,7 @@ struct HistoryChartView: View {
     var treatments: [TreatmentEntry] = []
     @ObservedObject private var settings = Settings.shared
 
-    private let amber = Color(red: 0.95, green: 0.65, blue: 0.30)
+    private let amber = Theme.accent
 
     /// Fenêtre affichée : les dernières 24 heures uniquement.
     /// (L'historique complet reste stocké pour l'entraînement de l'IA.)

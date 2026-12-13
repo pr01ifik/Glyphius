@@ -11,10 +11,10 @@ struct TreatmentView: View {
     private var entries: [TreatmentEntry] { viewModel.treatments }
 
     // Palette Glyphius (alignée sur DashboardView)
-    private let bg = Color(red: 0.07, green: 0.09, blue: 0.12)
-    private let bgTop = Color(red: 0.10, green: 0.12, blue: 0.17)
-    private let surface = Color(red: 0.12, green: 0.15, blue: 0.19)
-    private let amber = Color(red: 0.95, green: 0.65, blue: 0.30)
+    private let bg = Theme.bg
+    private let bgTop = Theme.bgTop
+    private let surface = Theme.surface
+    private let amber = Theme.accent
 
     var body: some View {
         NavigationStack {
@@ -53,10 +53,7 @@ struct TreatmentView: View {
                 }
                 .padding()
             }
-            .background(
-                LinearGradient(colors: [bgTop, bg], startPoint: .top, endPoint: .bottom)
-                    .ignoresSafeArea()
-            )
+            .background(AppBackground())
             .navigationTitle("Bolus")
             .sheet(isPresented: $showAddSheet) {
                 AddTreatmentSheet { entry in

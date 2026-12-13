@@ -12,35 +12,32 @@ struct LoginView: View {
     private enum Field { case email, password }
 
     // Palette Glyphius
-    private let bg = Color(red: 0.07, green: 0.09, blue: 0.12)        // nuit profonde
-    private let surface = Color(red: 0.12, green: 0.15, blue: 0.19)   // carte
-    private let amber = Color(red: 0.95, green: 0.65, blue: 0.30)     // accent "glucose"
+    private let bg = Theme.bg
+    private let surface = Theme.surface
+    private let amber = Theme.accent
     private let textDim = Color.white.opacity(0.55)
 
     var body: some View {
         ZStack {
-            bg.ignoresSafeArea()
+            AppBackground()
 
-            VStack(spacing: 32) {
+            VStack(spacing: 28) {
                 Spacer()
 
-                // Signature : serpent + nom
-                VStack(spacing: 16) {
-                    Image(systemName: "staroflife.fill")
-                        .font(.system(size: 16))
-                        .foregroundStyle(amber)
-                        .overlay(alignment: .center) {
-                            // Le serpent stylisé enroulé (SF Symbol approchant)
-                            Image(systemName: "figure.fall")
-                                .font(.system(size: 0)) // placeholder invisible
-                        }
-
-                    SerpentMark()
-                        .stroke(amber, lineWidth: 2.5)
-                        .frame(width: 64, height: 64)
+                VStack(spacing: 18) {
+                    ZStack {
+                        Circle()
+                            .fill(Theme.accentGradient.opacity(0.18))
+                            .frame(width: 112, height: 112)
+                            .overlay(Circle().stroke(Theme.stroke, lineWidth: 1))
+                        SerpentMark()
+                            .stroke(Theme.accentGradient, style: StrokeStyle(lineWidth: 3, lineCap: .round))
+                            .frame(width: 54, height: 54)
+                    }
+                    .shadow(color: Theme.accent.opacity(0.35), radius: 28)
 
                     Text("Glyphius")
-                        .font(.system(size: 34, weight: .semibold, design: .rounded))
+                        .font(.system(size: 38, weight: .bold, design: .rounded))
                         .foregroundStyle(.white)
 
                     Text("Ta glycémie, en un coup d'œil")
@@ -48,11 +45,10 @@ struct LoginView: View {
                         .foregroundStyle(textDim)
                 }
 
-                // Formulaire
-                VStack(spacing: 14) {
+                VStack(spacing: 12) {
                     field(
                         icon: "envelope.fill",
-                        placeholder: "Email Libre Link Up",
+                        placeholder: "Email LibreLinkUp",
                         text: $email,
                         isSecure: false,
                         field: .email
@@ -76,40 +72,41 @@ struct LoginView: View {
                 if let error = auth.errorMessage {
                     Text(error)
                         .font(.footnote)
-                        .foregroundStyle(.red)
+                        .foregroundStyle(Theme.low)
                         .multilineTextAlignment(.center)
                         .transition(.opacity)
                 }
 
-                // Bouton de connexion
                 Button(action: submit) {
                     HStack {
                         if auth.state == .authenticating {
-                            ProgressView()
-                                .tint(bg)
+                            ProgressView().tint(bg)
                         } else {
                             Text("Se connecter")
-                                .fontWeight(.semibold)
+                                .font(.headline)
                         }
                     }
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 16)
-                    .background(amber)
+                    .padding(.vertical, 17)
+                    .background(Theme.accentGradient)
                     .foregroundStyle(bg)
-                    .clipShape(RoundedRectangle(cornerRadius: 14))
+                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .shadow(color: Theme.accent.opacity(canSubmit ? 0.35 : 0), radius: 16, y: 6)
                 }
+                .buttonStyle(.plain)
                 .disabled(!canSubmit || auth.state == .authenticating)
-                .opacity(canSubmit ? 1 : 0.5)
+                .opacity(canSubmit ? 1 : 0.45)
 
                 Spacer()
 
-                Text("Tes identifiants sont stockés en sécurité\nuniquement sur cet appareil.")
+                Label("Identifiants stockés dans le Trousseau, uniquement sur cet appareil.", systemImage: "lock.shield")
                     .font(.caption2)
                     .foregroundStyle(textDim)
                     .multilineTextAlignment(.center)
             }
             .padding(.horizontal, 28)
             .padding(.bottom, 16)
+            .frame(maxWidth: 460)
         }
     }
 
@@ -135,16 +132,16 @@ struct LoginView: View {
                     TextField(placeholder, text: text)
                 }
             }
+            .textFieldStyle(.plain)
             .foregroundStyle(.white)
             .focused($focusedField, equals: field)
         }
         .padding(.vertical, 16)
         .padding(.horizontal, 16)
-        .background(surface)
-        .clipShape(RoundedRectangle(cornerRadius: 14))
+        .glassCard(radius: 16)
         .overlay(
-            RoundedRectangle(cornerRadius: 14)
-                .stroke(amber.opacity(focusedField == field ? 0.6 : 0), lineWidth: 1.5)
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .stroke(Theme.accent.opacity(focusedField == field ? 0.7 : 0), lineWidth: 1.5)
         )
     }
 
