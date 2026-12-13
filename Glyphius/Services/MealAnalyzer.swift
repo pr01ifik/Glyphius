@@ -63,9 +63,9 @@ struct MealAnalyzer {
         var errorDescription: String? {
             switch self {
             case .imageProcessing:
-                return "Impossible de lire la photo."
+                return String(localized: "Impossible de lire la photo.")
             case .noFoodDetected:
-                return "Aucun aliment reconnu sur cette photo. Reprends-la de plus près, bien éclairée, vue du dessus."
+                return String(localized: "Aucun aliment reconnu sur cette photo. Reprends-la de plus près, bien éclairée, vue du dessus.")
             }
         }
     }
@@ -104,8 +104,8 @@ struct MealAnalyzer {
             .prefix(maxItems)
             .map { match in
                 MealItem(
-                    name: match.entry.name,
-                    portionLabel: match.entry.portionLabel,
+                    name: String(localized: String.LocalizationValue(match.entry.name)),
+                    portionLabel: String(localized: String.LocalizationValue(match.entry.portionLabel)),
                     carbsPerPortion: match.entry.carbsPerPortion,
                     confidence: match.confidence
                 )

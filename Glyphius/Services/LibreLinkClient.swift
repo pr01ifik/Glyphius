@@ -57,7 +57,7 @@ actor LibreLinkClient {
         // Abbott peut demander de basculer sur le serveur régional de l'utilisateur.
         if resp.data?.redirect == true, let region = resp.data?.region {
             guard redirectsLeft > 0 else {
-                throw GlucoseError.server(message: "Redirection de région en boucle.")
+                throw GlucoseError.server(message: String(localized: "Redirection de région en boucle."))
             }
             apiUrl = try await findRegion(region)
             try await performLogin(email: email, password: password, redirectsLeft: redirectsLeft - 1)
@@ -78,7 +78,7 @@ actor LibreLinkClient {
         let data = try await request(path: "llu/config/country?country=DE")
         let resp = try JSONDecoder().decode(CountryResponse.self, from: data)
         guard let api = resp.data?.regionalMap?[region]?.lslApi else {
-            throw GlucoseError.server(message: "Région Abbott introuvable (\(region)).")
+            throw GlucoseError.server(message: String(localized: "Région Abbott introuvable (\(region))."))
         }
         return api
     }
@@ -142,7 +142,7 @@ actor LibreLinkClient {
         let resp = try JSONDecoder().decode(ConnectionsResponse.self, from: data)
         guard let pid = resp.data?.first?.patientId else {
             throw GlucoseError.server(
-                message: "Aucune connexion trouvée. Vérifie qu'un capteur est partagé sur LibreLinkUp.")
+                message: String(localized: "Aucune connexion trouvée. Vérifie qu'un capteur est partagé sur LibreLinkUp."))
         }
         patientId = pid
         return pid
@@ -194,12 +194,11 @@ actor LibreLinkClient {
     private static func describeError(status httpStatus: Int, body: Data) -> String {
         let apiStatus = (try? JSONDecoder().decode(ErrorEnvelope.self, from: body))?.status
         if httpStatus == 403 || apiStatus == 920 || apiStatus == 911 {
-            return "Abbott refuse la version de l'app (HTTP \(httpStatus)"
-                + (apiStatus.map { ", status \($0)" } ?? "")
-                + "). Remonte `lluVersion` dans LibreLinkClient.swift."
+            let suffix = apiStatus.map { ", status \($0)" } ?? ""
+            return String(localized: "Abbott refuse la version de l'app (HTTP \(httpStatus)\(suffix)). Remonte `lluVersion` dans LibreLinkClient.swift.")
         }
-        return "Abbott a répondu HTTP \(httpStatus)"
-            + (apiStatus.map { " (status \($0))" } ?? "") + "."
+        let suffix = apiStatus.map { " (status \($0))" } ?? ""
+        return String(localized: "Abbott a répondu HTTP \(httpStatus)\(suffix).")
     }
 
     // MARK: - Conversion vers le modèle de l'app

@@ -121,7 +121,7 @@ struct MealAnalysisView: View {
                     if CameraCaptureView.isAvailable {
                         showCamera = true
                     } else {
-                        errorMessage = "Caméra indisponible sur cet appareil (simulateur ?). Utilise la photothèque."
+                        errorMessage = String(localized: "Caméra indisponible sur cet appareil (simulateur ?). Utilise la photothèque.")
                     }
                 } label: {
                     Label("Prendre une photo", systemImage: "camera.fill")
@@ -196,7 +196,7 @@ struct MealAnalysisView: View {
                         color: amber
                     )
                     metricTile(
-                        value: String(format: "%.1f", current.suggestedDose(unitsPerGramCarb: settings.unitsPerGramCarb)),
+                        value: current.suggestedDose(unitsPerGramCarb: settings.unitsPerGramCarb).formatted(.number.precision(.fractionLength(1))),
                         unit: "UI d'insuline rapide",
                         icon: "syringe.fill",
                         color: .cyan
@@ -209,7 +209,7 @@ struct MealAnalysisView: View {
 
                 HStack(spacing: 6) {
                     Image(systemName: confidenceIcon(current.confidence))
-                    Text("Confiance de la reconnaissance : \(current.confidence)")
+                    Text("Confiance de la reconnaissance : \(String(localized: String.LocalizationValue(current.confidence)))")
                 }
                 .font(.caption.weight(.medium))
                 .foregroundStyle(confidenceColor(current.confidence))
@@ -266,24 +266,22 @@ struct MealAnalysisView: View {
     private var formattedRatio: String {
         let units = formatNumber(settings.insulinUnits)
         let carbs = formatNumber(settings.insulinCarbs)
-        return "\(units) UI pour \(carbs) g de glucides"
+        return String(localized: "\(units) UI pour \(carbs) g de glucides")
     }
 
     private func formatNumber(_ v: Double) -> String {
-        v.truncatingRemainder(dividingBy: 1) == 0
-            ? String(Int(v))
-            : String(format: "%.1f", v).replacingOccurrences(of: ".", with: ",")
+        v.formatted(.number.precision(.fractionLength(0...1)))
     }
 
     private func quantityLabel(_ q: Double) -> String {
-        if q == 0 { return "Pas dans l'assiette" }
-        let formatted = q.truncatingRemainder(dividingBy: 1) == 0
-            ? String(Int(q))
-            : String(format: "%.1f", q)
-        return "× \(formatted) portion\(q > 1 ? "s" : "")"
+        if q == 0 { return String(localized: "Pas dans l'assiette") }
+        let formatted = q.formatted(.number.precision(.fractionLength(0...1)))
+        return q > 1
+            ? String(localized: "× \(formatted) portions")
+            : String(localized: "× \(formatted) portion")
     }
 
-    private func metricTile(value: String, unit: String, icon: String, color: Color) -> some View {
+    private func metricTile(value: String, unit: LocalizedStringKey, icon: String, color: Color) -> some View {
         VStack(spacing: 6) {
             Image(systemName: icon)
                 .font(.system(size: 18))

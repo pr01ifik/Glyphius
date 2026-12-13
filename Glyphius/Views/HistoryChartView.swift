@@ -192,13 +192,11 @@ struct HistoryChartView: View {
 
     private func markerLabel(_ t: TreatmentEntry) -> String {
         func fmt(_ v: Double) -> String {
-            v.truncatingRemainder(dividingBy: 1) == 0
-                ? String(Int(v))
-                : String(format: "%.1f", v).replacingOccurrences(of: ".", with: ",")
+            v.formatted(.number.precision(.fractionLength(0...1)))
         }
         switch t.kind {
-        case .insulin: return "\(fmt(t.insulinUnits ?? 0)) UI"
-        case .carbs:   return "\(fmt(t.carbsGrams ?? 0)) g"
+        case .insulin: return String(localized: "\(fmt(t.insulinUnits ?? 0)) UI")
+        case .carbs:   return String(localized: "\(fmt(t.carbsGrams ?? 0)) g")
         }
     }
 }

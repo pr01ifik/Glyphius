@@ -86,10 +86,12 @@
 				};
 			};
 			buildConfigurationList = 3AF75A862FE4CB0100675ED1 /* Build configuration list for PBXProject "Glyphius" */;
-			developmentRegion = en;
+			developmentRegion = fr;
 			hasScannedForEncodings = 0;
 			knownRegions = (
+				fr,
 				en,
+				es,
 				Base,
 			);
 			mainGroup = 3AF75A822FE4CB0100675ED1;

@@ -188,7 +188,7 @@ struct DashboardView: View {
     // MARK: - Carte de section
 
     private func sectionCard<Content: View>(
-        title: String,
+        title: LocalizedStringKey,
         icon: String,
         @ViewBuilder content: () -> Content
     ) -> some View {

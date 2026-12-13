@@ -73,11 +73,11 @@ enum RiskLevel {
 
     var label: String {
         switch self {
-        case .low:             return "Hypo — agis maintenant"
-        case .approachingLow:  return "Descente vers l'hypo"
-        case .stable:          return "Dans la cible"
-        case .approachingHigh: return "Montée vers l'hyper"
-        case .high:            return "Hyper — surveille"
+        case .low:             return String(localized: "Hypo — agis maintenant")
+        case .approachingLow:  return String(localized: "Descente vers l'hypo")
+        case .stable:          return String(localized: "Dans la cible")
+        case .approachingHigh: return String(localized: "Montée vers l'hyper")
+        case .high:            return String(localized: "Hyper — surveille")
         }
     }
 }

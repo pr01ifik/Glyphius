@@ -50,8 +50,8 @@ struct PatternDetector: Sendable {
             let ratio = Double(lows) / Double(total)
             if ratio > 0.2 {
                 result.append(Pattern(
-                    title: "Hypos fréquentes vers \(hour)h",
-                    detail: "Plusieurs mesures basses détectées autour de cette heure.",
+                    title: String(localized: "Hypos fréquentes vers \(hour)h"),
+                    detail: String(localized: "Plusieurs mesures basses détectées autour de cette heure."),
                     severity: .attention
                 ))
             }
@@ -71,14 +71,14 @@ struct PatternDetector: Sendable {
 
         if cv > 36 {
             return [Pattern(
-                title: "Glycémie instable",
-                detail: "Tes variations sont importantes sur la période (CV \(Int(cv))%). Une glycémie plus stable est généralement recherchée.",
+                title: String(localized: "Glycémie instable"),
+                detail: String(localized: "Tes variations sont importantes sur la période (CV \(Int(cv))%). Une glycémie plus stable est généralement recherchée."),
                 severity: .attention
             )]
         }
         return [Pattern(
-            title: "Glycémie plutôt stable",
-            detail: "Tes variations restent modérées sur la période (CV \(Int(cv))%).",
+            title: String(localized: "Glycémie plutôt stable"),
+            detail: String(localized: "Tes variations restent modérées sur la période (CV \(Int(cv))%)."),
             severity: .info
         )]
     }
@@ -90,8 +90,8 @@ struct PatternDetector: Sendable {
         let ratio = Double(inRange) / Double(readings.count) * 100
 
         return [Pattern(
-            title: "Temps dans la cible : \(Int(ratio))%",
-            detail: "Part des mesures entre 70 et 180 mg/dL sur la période.",
+            title: String(localized: "Temps dans la cible : \(Int(ratio))%"),
+            detail: String(localized: "Part des mesures entre 70 et 180 mg/dL sur la période."),
             severity: ratio >= 70 ? .info : .attention
         )]
     }

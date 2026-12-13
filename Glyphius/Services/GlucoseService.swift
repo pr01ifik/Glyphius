@@ -31,7 +31,7 @@ struct GlucoseService {
     /// Dernière mesure connue.
     func fetchCurrent() async throws -> GlucoseReading {
         guard let reading = try await client.fetchGraph().current else {
-            throw GlucoseError.server(message: "Aucune mesure disponible pour le moment.")
+            throw GlucoseError.server(message: String(localized: "Aucune mesure disponible pour le moment."))
         }
         return reading
     }
@@ -87,9 +87,9 @@ enum GlucoseError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .network:            return "Impossible de joindre le cloud Abbott."
-        case .invalidCredentials: return "Email ou mot de passe LibreLinkUp incorrect."
-        case .notAuthenticated:   return "Session expirée. Reconnecte-toi."
+        case .network:            return String(localized: "Impossible de joindre le cloud Abbott.")
+        case .invalidCredentials: return String(localized: "Email ou mot de passe LibreLinkUp incorrect.")
+        case .notAuthenticated:   return String(localized: "Session expirée. Reconnecte-toi.")
         case .server(let msg):    return msg
         }
     }

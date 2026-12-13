@@ -37,9 +37,9 @@ enum GlucoseState {
 
     var label: String {
         switch self {
-        case .low: return "Trop bas"
-        case .inRange: return "Dans la cible"
-        case .high: return "Trop haut"
+        case .low: return String(localized: "Trop bas")
+        case .inRange: return String(localized: "Dans la cible")
+        case .high: return String(localized: "Trop haut")
         }
     }
 

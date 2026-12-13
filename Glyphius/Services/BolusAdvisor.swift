@@ -46,11 +46,11 @@ enum BolusAdvisor {
     /// Libellé du palier actif, en g/L (convention française).
     static func tierLabel(at bg: Double) -> String {
         switch bg {
-        case ..<250: return "≈ 1,80 g/L"
-        case ..<300: return "≈ 2,50 g/L"
-        case ..<350: return "≈ 3,00 g/L"
-        case ..<400: return "≈ 3,50 g/L"
-        default:     return "> 4,00 g/L"
+        case ..<250: return String(localized: "≈ 1,80 g/L")
+        case ..<300: return String(localized: "≈ 2,50 g/L")
+        case ..<350: return String(localized: "≈ 3,00 g/L")
+        case ..<400: return String(localized: "≈ 3,50 g/L")
+        default:     return String(localized: "> 4,00 g/L")
         }
     }
 

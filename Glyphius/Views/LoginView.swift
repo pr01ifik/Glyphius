@@ -115,7 +115,7 @@ struct LoginView: View {
     @ViewBuilder
     private func field(
         icon: String,
-        placeholder: String,
+        placeholder: LocalizedStringKey,
         text: Binding<String>,
         isSecure: Bool,
         field: Field

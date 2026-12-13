@@ -88,7 +88,7 @@ struct TreatmentView: View {
                 icon: "arrow.down.circle.fill",
                 color: .cyan,
                 label: "Pour baisser de 30 mg/dL",
-                value: "\(fmt(advice.stepUnits)) UI"
+                value: String(localized: "\(fmt(advice.stepUnits)) UI")
             )
 
             if advice.correctionUnits > 0 {
@@ -96,7 +96,7 @@ struct TreatmentView: View {
                     icon: "target",
                     color: .green,
                     label: "Correction complète → \(Int(settings.correctionTarget)) mg/dL",
-                    value: "\(fmt(advice.correctionUnits)) UI"
+                    value: String(localized: "\(fmt(advice.correctionUnits)) UI")
                 )
             } else {
                 Label("Glycémie dans la cible — pas de correction nécessaire.", systemImage: "checkmark.circle.fill")
@@ -110,7 +110,7 @@ struct TreatmentView: View {
                     icon: "carrot.fill",
                     color: .orange,
                     label: "Repas en cours (\(fmt(advice.mealCarbs)) g de glucides)",
-                    value: "+ \(fmt(advice.mealUnits)) UI"
+                    value: "+ " + String(localized: "\(fmt(advice.mealUnits)) UI")
                 )
             }
 
@@ -142,7 +142,7 @@ struct TreatmentView: View {
         }
     }
 
-    private func adviceRow(icon: String, color: Color, label: String, value: String) -> some View {
+    private func adviceRow(icon: String, color: Color, label: LocalizedStringKey, value: String) -> some View {
         HStack(spacing: 10) {
             Image(systemName: icon)
                 .font(.system(size: 15))
@@ -222,9 +222,9 @@ struct TreatmentView: View {
         case .insulin:
             let units = fmt(entry.insulinUnits ?? 0)
             let type = entry.insulinType?.label ?? "—"
-            return "\(units) UI · \(type)"
+            return String(localized: "\(units) UI · \(type)")
         case .carbs:
-            return "\(fmt(entry.carbsGrams ?? 0)) g de glucides"
+            return String(localized: "\(fmt(entry.carbsGrams ?? 0)) g de glucides")
         }
     }
 
@@ -252,7 +252,7 @@ struct TreatmentView: View {
     // MARK: - Carte de section (même style que le dashboard)
 
     private func sectionCard<Content: View>(
-        title: String,
+        title: LocalizedStringKey,
         icon: String,
         @ViewBuilder content: () -> Content
     ) -> some View {
@@ -283,9 +283,7 @@ struct TreatmentView: View {
 
     /// Entier sans décimale, sinon 1 décimale avec virgule.
     private func fmt(_ v: Double) -> String {
-        v.truncatingRemainder(dividingBy: 1) == 0
-            ? String(Int(v))
-            : String(format: "%.1f", v).replacingOccurrences(of: ".", with: ",")
+        v.formatted(.number.precision(.fractionLength(0...1)))
     }
 
     private func minutesAgo(_ date: Date) -> Int {
@@ -382,9 +380,7 @@ struct AddTreatmentSheet: View {
     }
 
     private func fmt(_ v: Double) -> String {
-        v.truncatingRemainder(dividingBy: 1) == 0
-            ? String(Int(v))
-            : String(format: "%.1f", v).replacingOccurrences(of: ".", with: ",")
+        v.formatted(.number.precision(.fractionLength(0...1)))
     }
 }
 

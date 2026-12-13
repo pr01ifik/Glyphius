@@ -11,10 +11,10 @@ enum InsulinType: String, Codable, CaseIterable, Identifiable, Sendable {
 
     var label: String {
         switch self {
-        case .rapide: return "Rapide"
-        case .lente:  return "Lente"
-        case .mixte:  return "Mixte"
-        case .autre:  return "Autre"
+        case .rapide: return String(localized: "Rapide")
+        case .lente:  return String(localized: "Lente")
+        case .mixte:  return String(localized: "Mixte")
+        case .autre:  return String(localized: "Autre")
         }
     }
 

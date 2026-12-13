@@ -130,14 +130,12 @@ struct SettingsView: View {
 
     /// Formate un nombre : entier sans décimale, sinon 1 décimale avec virgule.
     private func formatNumber(_ v: Double) -> String {
-        v.truncatingRemainder(dividingBy: 1) == 0
-            ? String(Int(v))
-            : String(format: "%.1f", v).replacingOccurrences(of: ".", with: ",")
+        v.formatted(.number.precision(.fractionLength(0...1)))
     }
 
     /// Ligne de réglage d'un facteur de correction : UI pour -30 mg/dL à un palier donné.
     /// Affiche l'estimation de l'IA quand elle existe (≥ 3 corrections observées).
-    private func correctionRow(_ label: String, tier: Int, detail: String, value: Binding<Double>) -> some View {
+    private func correctionRow(_ label: LocalizedStringKey, tier: Int, detail: String, value: Binding<Double>) -> some View {
         let estimate = viewModel.correctionEstimates.first { $0.tier == tier }
         return Stepper(value: value, in: 0...10, step: 0.5) {
             HStack {
@@ -165,8 +163,8 @@ struct SettingsView: View {
     }
 
     private func thresholdRow(
-        label: String,
-        help: String,
+        label: LocalizedStringKey,
+        help: LocalizedStringKey,
         value: Binding<Double>,
         range: ClosedRange<Double>,
         color: Color
