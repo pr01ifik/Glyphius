@@ -1,4 +1,8 @@
-# Glyphius
+<p align="center">
+  <img src="Glyphius/Assets.xcassets/AppIcon.appiconset/icon_256.png" width="128" alt="Glyphius">
+</p>
+
+<h1 align="center">Glyphius</h1>
 
 Application iOS / macOS (SwiftUI) de suivi de la glycémie pour les utilisateurs de capteurs FreeStyle Libre.
 
