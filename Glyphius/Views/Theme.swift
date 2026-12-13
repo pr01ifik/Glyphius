@@ -81,10 +81,15 @@ extension View {
         self
             .background(
                 RoundedRectangle(cornerRadius: radius, style: .continuous)
-                    .fill(.ultraThinMaterial)
+                    .fill(Color.white.opacity(0.055))
                     .overlay(
                         RoundedRectangle(cornerRadius: radius, style: .continuous)
-                            .fill((tint ?? .white).opacity(tint == nil ? 0.03 : 0.08))
+                            .fill(
+                                LinearGradient(
+                                    colors: [(tint ?? .white).opacity(tint == nil ? 0.04 : 0.20),
+                                             (tint ?? .white).opacity(tint == nil ? 0.0 : 0.04)],
+                                    startPoint: .top, endPoint: .bottom)
+                            )
                     )
             )
             .overlay(

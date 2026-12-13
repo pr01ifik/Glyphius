@@ -6,6 +6,17 @@
 
 Application iOS / macOS (SwiftUI) de suivi de la glycémie pour les utilisateurs de capteurs FreeStyle Libre.
 
+## Aperçu
+
+<p align="center">
+  <img src="screenshots/login.png" width="23%" alt="Connexion">
+  <img src="screenshots/dashboard.png" width="23%" alt="Tableau de bord">
+  <img src="screenshots/insights.png" width="23%" alt="Prévisions et observations">
+  <img src="screenshots/bolus.png" width="23%" alt="Conseil de dose et journal">
+</p>
+
+<sub>Captures réalisées avec des données fictives.</sub>
+
 ## Fonctionnalités
 
 - **Suivi en direct** : récupération de la glycémie courante et de l'historique via LibreLinkUp (client natif, sans backend).
