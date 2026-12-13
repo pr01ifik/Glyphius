@@ -25,7 +25,7 @@
 
 ## Why Glyphius
 
-Glyphius is a personal project made for people living with diabetes. It pulls your readings from LibreLinkUp, draws them next to your insulin and carbs, and learns from **your own data** to forecast what comes next. Everything is computed on your device: there is no backend and no account to create.
+Glyphius is a personal project made by a person living with diabetes, for people living with diabetes. It pulls your readings from LibreLinkUp, draws them next to your insulin and carbs, and learns from **your own data** to forecast what comes next. Everything is computed on your device: there is no backend and no account to create.
 
 ## Screenshots
 

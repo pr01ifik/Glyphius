@@ -25,7 +25,7 @@
 
 ## Pourquoi Glyphius
 
-Glyphius est un projet personnel conçu pour les personnes qui vivent avec le diabète. Il récupère tes mesures via LibreLinkUp, les affiche à côté de ton insuline et de tes glucides, et apprend de **tes propres données** pour prévoir la suite. Tout est calculé sur ton appareil : pas de serveur, pas de compte à créer.
+Glyphius est un projet personnel conçu par une personne vivant avec le diabète, pour celles et ceux qui vivent avec. Il récupère tes mesures via LibreLinkUp, les affiche à côté de ton insuline et de tes glucides, et apprend de **tes propres données** pour prévoir la suite. Tout est calculé sur ton appareil : pas de serveur, pas de compte à créer.
 
 ## Captures d'écran
 
