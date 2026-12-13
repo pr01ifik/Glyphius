@@ -24,6 +24,27 @@ struct HistoryChartView: View {
         return treatments.filter { $0.date >= cutoff }
     }
 
+    /// Entrées du journal rapprochées (≤ 25 min) regroupées en un seul badge,
+    /// pour que repas + insuline pris ensemble ne se chevauchent pas.
+    private struct TreatmentCluster: Identifiable {
+        let id: UUID
+        let date: Date
+        var entries: [TreatmentEntry]
+    }
+
+    private var treatmentClusters: [TreatmentCluster] {
+        var result: [TreatmentCluster] = []
+        for t in windowedTreatments.sorted(by: { $0.date < $1.date }) {
+            if var last = result.last, t.date.timeIntervalSince(last.date) <= 25 * 60 {
+                last.entries.append(t)
+                result[result.count - 1] = last
+            } else {
+                result.append(TreatmentCluster(id: t.id, date: t.date, entries: [t]))
+            }
+        }
+        return result
+    }
+
     /// Plafond dynamique : 250 par défaut, étendu si des mesures dépassent.
     private var yMax: Double {
         let dataMax = windowed.map(\.value).max() ?? 0
@@ -98,18 +119,18 @@ struct HistoryChartView: View {
 
                 // Événements du journal : injections et repas, ancrés en bas du
                 // graphe avec un trait vertical discret vers la courbe.
-                ForEach(windowedTreatments) { t in
-                    RuleMark(x: .value("Heure", t.date))
-                        .foregroundStyle(markerColor(t).opacity(0.18))
+                ForEach(treatmentClusters) { cluster in
+                    RuleMark(x: .value("Heure", cluster.date))
+                        .foregroundStyle(markerColor(cluster.entries[0]).opacity(0.18))
                         .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 3]))
 
                     PointMark(
-                        x: .value("Heure", t.date),
+                        x: .value("Heure", cluster.date),
                         y: .value("Glycémie", 44)
                     )
                     .symbolSize(0)
                     .annotation(position: .top, spacing: 0) {
-                        markerBadge(t)
+                        markerBadge(cluster)
                     }
                 }
             }
@@ -148,20 +169,25 @@ struct HistoryChartView: View {
         }
     }
 
-    /// Petit badge icône + valeur ("4 UI" / "45 g") au pied du graphe.
-    private func markerBadge(_ t: TreatmentEntry) -> some View {
-        let color = markerColor(t)
-        return VStack(spacing: 1) {
-            Image(systemName: t.kind == .insulin ? "syringe.fill" : "fork.knife")
-                .font(.system(size: 8, weight: .bold))
-            Text(markerLabel(t))
-                .font(.system(size: 8, weight: .semibold, design: .rounded))
-                .monospacedDigit()
+    /// Badge au pied du graphe : une ligne icône + valeur par entrée du groupe.
+    private func markerBadge(_ cluster: TreatmentCluster) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            ForEach(cluster.entries) { t in
+                HStack(spacing: 3) {
+                    Image(systemName: t.kind == .insulin ? "syringe.fill" : "fork.knife")
+                        .font(.system(size: 8, weight: .bold))
+                    Text(markerLabel(t))
+                        .font(.system(size: 9, weight: .semibold, design: .rounded))
+                        .monospacedDigit()
+                        .fixedSize()
+                }
+                .foregroundStyle(markerColor(t))
+            }
         }
-        .foregroundStyle(color)
-        .padding(.horizontal, 4)
+        .padding(.horizontal, 5)
         .padding(.vertical, 3)
-        .background(color.opacity(0.16), in: RoundedRectangle(cornerRadius: 5))
+        .background(Color.black.opacity(0.35), in: RoundedRectangle(cornerRadius: 6))
+        .overlay(RoundedRectangle(cornerRadius: 6).stroke(markerColor(cluster.entries[0]).opacity(0.4), lineWidth: 0.5))
     }
 
     private func markerLabel(_ t: TreatmentEntry) -> String {
